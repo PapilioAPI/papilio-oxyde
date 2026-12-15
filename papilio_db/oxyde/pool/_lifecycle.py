@@ -31,10 +31,12 @@ async def open_pool(
     """Open and close one named Oxyde pool. Reject names already registered."""
     pool = AsyncDatabase(url, auto_register=True, overwrite=False, **options)
     try:
-        await _finish(pool.connect())
+        connection = pool.connect()
+        await _finish(connection)
         yield pool
     finally:
         try:
-            await _finish(pool.disconnect())
+            disconnection = pool.disconnect()
+            await _finish(disconnection)
         finally:
             unregister_connection(pool.name)
