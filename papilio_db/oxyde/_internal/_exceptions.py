@@ -50,7 +50,8 @@ def handle_errors(*, dialect: str | None = None) -> Generator[None]:
     try:
         yield
     except Exception as error:
-        translated = _ERRORS.get(type(error))
+        error_type = type(error)
+        translated = _ERRORS.get(error_type)
         if translated is None:
             raise
         raise translated(dialect=dialect) from error
