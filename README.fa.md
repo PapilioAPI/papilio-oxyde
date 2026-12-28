@@ -4,26 +4,42 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Oxyde">
   </picture>
   <h1>Papilio Oxyde</h1>
-  <p dir="rtl">مدیریت اتصال‌ها، مدل‌ها، تراکنش و مهاجرت در Oxyde</p>
-
-[English](README.md) · [برنامهٔ آزمون](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## وضعیت توسعه
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-این مخزن خصوصی فعلاً ساختار اولیهٔ بسته را برای پایتون ۳.۱۳ و بالاتر دارد.
-رابط برنامه‌نویسی هنوز در مرحلهٔ طراحی است.
+مدیریت اتصال‌ها، مدل‌ها، کوئری‌های بومی، تراکنش و مهاجرت در Oxyde.
 
-[پیاده‌سازی فعلی](https://github.com/PapilioAPI/papilio-db/tree/main/papilio_db/oxyde)
+استخر اتصال را در طول عمر برنامه باز نگه دارید. نوشتن‌های وابسته را در یک تراکنش و مهاجرت را جداگانه اجرا کنید.
 
-## نصب محلی
+## نصب از سورس
 
-این دستورها را در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+نسخهٔ توسعه • پایتون >=3.13. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install .
-python -c "import papilio_oxyde"
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" .
 ```
 
-در صورت موفقیت، دستور دوم بدون نمایش پیام پایان می‌یابد.
+وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
+
+## نمونه
+
+```python
+from papilio_oxyde import execute_raw, open_pool
+
+async def connect(url: str):
+    async with open_pool(url) as pool:
+        return await execute_raw("SELECT 1 AS alive", using=pool.name)
+```
+
+## امکانات اختیاری
+
+`dishka`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" ".[dishka]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-oxyde/issues)

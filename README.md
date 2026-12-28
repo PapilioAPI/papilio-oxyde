@@ -4,26 +4,42 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Oxyde">
   </picture>
   <h1>Papilio Oxyde</h1>
-  <p>Connection pools, models, transactions and migrations for Oxyde.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.13+.
-The feature API is still in design.
+Open named pools and use Oxyde models, transactions, native queries and migrations.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-db/tree/main/papilio_db/oxyde)
+Keep the pool open for the application lifetime. Start transactions around related writes and run migrations separately.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.13. Run in a virtual environment from the repository root.
 
 ```sh
-python -m pip install .
-python -c "import papilio_oxyde"
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" .
 ```
 
-A successful import exits silently.
+Git installs the related packages from their main branches. Pin each reference to a commit for reproducible builds.
+
+## Example
+
+```python
+from papilio_oxyde import execute_raw, open_pool
+
+async def connect(url: str):
+    async with open_pool(url) as pool:
+        return await execute_raw("SELECT 1 AS alive", using=pool.name)
+```
+
+## Optional features
+
+`dishka`
+
+Example installation
+
+```sh
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-oxyde/issues)
