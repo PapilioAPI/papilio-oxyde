@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-oxyde"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Connection pools, models, transactions and migrations for Oxyde"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = ["oxyde>=0.9,<0.10", "anyio>=4,<5", "papilio-sql==0.1.0.dev0"]
+dependencies = ["oxyde>=0.9,<0.10", "anyio>=4,<5", "papilio-sql==0.1.0"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-oxyde"
@@ -43,3 +43,6 @@ select = ["E", "F", "I"]
 include = ["papilio_oxyde", "tests"]
 pythonVersion = "3.13"
 typeCheckingMode = "strict"
+
+[tool.flow.test]
+extras = ["dishka"]
